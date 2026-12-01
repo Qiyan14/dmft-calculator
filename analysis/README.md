@@ -13,6 +13,7 @@ The participant data are not in this repository. Each file name keeps the script
 | `05b_Calibration_10rep_DMFT.V11.R` | Rebuilds the repeated cross-validation predictions of the best panel of each size on script 02's folds, checks them against the workbooks, and computes calibration intercept and slope and the Brier score | Supplementary File S1 |
 | `05c_Calibration_Repeated_Nested_DMFT.V16.R` | ROC curves of each panel size and calibration of the best panel under repeated (05b) and nested (09) cross-validation | Figure 1 (nested), Supplementary Figure S1 (repeated) |
 | `07_Table1_DMFT_Age_BMI.R` | Descriptive statistics of the cohort by group | Table 1 (a subset of its rows) |
+| `10_Risk_Drivers_DMFT.R` | Relates each participant's risk from the calculator's equation, and the age and biomarker terms of that equation, to the numbers of decayed, missing and filled teeth: Spearman correlations, and a negative binomial regression of each count on the log2 biomarker and age | Table 4, Figure 2 |
 | `06_Shiny_DMFT.R` | The desktop calculator (see the main README) | |
 
 ## Run order
@@ -26,6 +27,7 @@ Use a fresh R session and run the scripts in this order, in the same session, us
 5. `05b_Calibration_10rep_DMFT.V11.R`. Writes to `DMFT_10rep_outputs_Biomarkers_Age`.
 6. `05c_Calibration_Repeated_Nested_DMFT.V16.R`. Reads 05b's folder and 09's workbook and writes to `DMFT_calibration_repeated_nested_Biomarkers_Age`; `Figure_ROC_Calibration_nested_max5.png` is Figure 1 and `Figure_ROC_Calibration_repeated_max5.png` is Supplementary Figure S1 (ROC curves beside the calibration of the best panel).
 7. `07_Table1_DMFT_Age_BMI.R`, at any point after script 01.
+8. `10_Risk_Drivers_DMFT.R`, at any point after script 01. Writes to `DMFT_risk_drivers`: `DMFT_risk_drivers.csv` holds the values of Table 4 and `DMFT_risk_drivers.png` is Figure 2. When 04b's `dmft_age_model.csv` is in the working directory or in 04b's output folder, the script checks its refit of the calculator's model against it and stops if they differ.
 
 The registry key, which ends every output file name, is `DMFT_cutoff13.9_conf_AgeDOS_allBiomarkers_noRatios_noVif_exhaustive12_beam3` with these settings. Scripts 02 and 09 use 10 cores (`numCores`, `NESTED_CORES`).
 
@@ -36,6 +38,7 @@ The registry key, which ends every output file name, is `DMFT_cutoff13.9_conf_Ag
 - 09: readxl, writexl, glmnet and ranger (rstudioapi only for choosing a file in a browser)
 - 04b, 05c: readxl; 05b: readxl and caret (fastglm when installed)
 - 07: dplyr, gtsummary, gt, flextable, officer
+- 10: MASS (for the negative binomial regressions; quasi-Poisson is used when a count shows no overdispersion)
 
 ## Checks
 

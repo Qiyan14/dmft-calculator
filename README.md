@@ -19,6 +19,7 @@ The participant data are not in this repository. Use a fresh R session and run t
 5. `05b_Calibration_10rep_DMFT.V11.R`: calibration under repeated cross-validation.
 6. `05c_Calibration_Repeated_Nested_DMFT.V16.R`: ROC curves and calibration under repeated and nested cross-validation.
 7. `07_Table1_DMFT_Age_BMI.R`: descriptive statistics of the cohort, at any point after script 01.
+8. `10_Risk_Drivers_DMFT.R`: which of decayed, missing and filled teeth the calculator's risk follows, at any point after script 01.
 
 ## Shiny calculator
 
